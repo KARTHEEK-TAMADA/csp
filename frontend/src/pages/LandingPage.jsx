@@ -14,14 +14,15 @@ import {
   CheckCircle2,
   ArrowRight,
   ShieldCheck,
-  PhoneCall
+  PhoneCall,
+  LogOut
 } from 'lucide-react';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { ROLE_DASHBOARD_PATH } from '../utils/constants';
 
 export default function LandingPage() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const [stats, setStats] = useState({
     totalIssues: 0,
     completedIssues: 0,
@@ -139,13 +140,23 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-2">
             {user ? (
-              <Link
-                to={dashboardPath}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-semibold hover:bg-navy-900 transition-colors"
-              >
-                Go to Dashboard
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link
+                  to={dashboardPath}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-semibold hover:bg-navy-900 transition-colors"
+                >
+                  Go to Dashboard
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 text-xs font-semibold hover:bg-red-100 transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  Logout
+                </button>
+              </div>
             ) : (
               <>
                 <Link
